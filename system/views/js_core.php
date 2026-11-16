@@ -1,4 +1,11 @@
 <script>
+jQuery(document).on('keydown', function(e) {
+    var keyCode = e.keyCode || e.which;
+    if (e.ctrlKey && keyCode === 86 && !jQuery(e.target).closest('.form-payment').length) {
+        e.preventDefault();
+    }
+});
+
 function show_modal(id){
     jQuery('.az-modal-'+id).modal({
         backdrop: 'static',
@@ -511,6 +518,7 @@ jQuery(document).ready(function(){
         if ($.inArray(e.keyCode, [46, 8, 9, 27, 13, 110, 190]) !== -1 ||
              // Allow: Ctrl+A, Command+A
             (e.keyCode == 65 && ( e.ctrlKey === true || e.metaKey === true ) ) || 
+            (e.keyCode == 86 && e.ctrlKey === true && jQuery(this).closest('.form-payment').length) ||
              // Allow: home, end, left, right, down, up
             (e.keyCode >= 35 && e.keyCode <= 40)) {
                  // let it happen, don't do anything

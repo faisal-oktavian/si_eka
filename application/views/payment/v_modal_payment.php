@@ -161,8 +161,8 @@
 								<input type="text" class="form-control not-marketplace format-number calc" id="total_transfer" name="total_transfer">
 							</div>
 						</td>
-						<td>&nbsp;</td>
-						<td><input type="text" class="form-control not-marketplace" id="no_transfer" name="no_transfer" placeholder="Nomor Kartu"></td>
+						<!-- <td>&nbsp;</td>
+						<td><input type="text" class="form-control not-marketplace" id="no_transfer" name="no_transfer" placeholder="Nomor Kartu"></td> -->
 					</tr>
 				</tbody>
 			</table>

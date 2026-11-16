@@ -113,7 +113,9 @@
 				// bootbox.alert(response.err_message);
 
 				if (response.err_code == 0) {
-					location.href = app_url + 'payment';
+					hide_modal('payment');
+					var paymentTable = jQuery('#payment').dataTable({bRetrieve: true});
+					paymentTable.fnDraw(false);
 				}
 				else {
 					bootbox.alert(response.err_message);
