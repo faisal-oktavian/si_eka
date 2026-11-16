@@ -694,10 +694,10 @@ class Master_paket_belanja extends CI_Controller {
 						$err_message = 'Paket belanja sudah dikunci, tidak bisa diubah atau hapus';
 					}
 				}
-				else {
-					$err_code++;
-					$err_message = 'Paket belanja tidak ditemukan';
-				}
+				// else {
+				// 	$err_code++;
+				// 	$err_message = 'Paket belanja tidak ditemukan';
+				// }
 			}
 		}
 
