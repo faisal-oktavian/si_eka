@@ -206,7 +206,7 @@ class Purchase_plan extends CI_Controller {
 				// $html .=		'<div style="color:red;">status paket sub '.$value->status_sub.'</div>';
 				// $html .=		'<div style="color:red;">status subkategori '.$value->status_subkat.'</div>';
 				$html .= 	'</td>';
-				$html .= 	'<td align="center">'.$value->volume.'</td>';
+				$html .= 	'<td align="center">'.az_thousand_separator_decimal($value->volume).'</td>';
 				$html .= '</tr>';
 			}
 
@@ -225,16 +225,7 @@ class Purchase_plan extends CI_Controller {
             $btn = '<button class="btn btn-default btn-xs btn-edit-purchase-plan" data_id="'.$idpurchase_plan.'"><span class="glyphicon glyphicon-pencil"></span> Edit</button>';
             $btn .= '<button class="btn btn-danger btn-xs btn-delete-purchase-plan" data_id="'.$idpurchase_plan.'"><span class="glyphicon glyphicon-remove"></span> Hapus</button>';
 			
-			$the_filter = array(
-				'menu' => 'RENCANA PENGADAAN',
-				'type' => '',
-			);
-			$arr_validation = validation_status($the_filter);
-
-			if (in_array($purchase_plan_status, $arr_validation) ) {
-				$is_view_only = true;
-            }
-
+			// ketika hanya dapat fitur lihat data saja maka tombol edit dan hapus tidak ditampilkan
 			if (aznav('role_view_purchase_plan') && strlen($idrole) > 0) {
 				$is_view_only = true;
 			}
@@ -260,10 +251,21 @@ class Purchase_plan extends CI_Controller {
 			}
 
 			// cek apakah data yg ditampilkan adalah data milik user itu sendiri
+			// jika yang login superadmin atau atasnya maka boleh edit dan hapus
 			$iduser_created = azarr($data, 'iduser_created');
 			if ( ($this->session->userdata('iduser') != $iduser_created) && ($this->session->userdata('username') != 'superadmin' || strlen($idrole) > 1) ) {
 				$is_view_only = true;
 			}
+
+			$the_filter = array(
+				'menu' => 'RENCANA PENGADAAN',
+				'type' => '',
+			);
+			$arr_validation = validation_status($the_filter);
+
+			if (in_array($purchase_plan_status, $arr_validation) ) {
+				$is_view_only = true;
+            }
 
 			if ($is_view_only) {
 				$btn = '<button class="btn btn-info btn-xs btn-view-only-purchase-plan" data_id="'.$idpurchase_plan.'"><span class="glyphicon glyphicon-eye-open"></span> Lihat</button>';

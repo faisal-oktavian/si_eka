@@ -314,16 +314,7 @@ class Purchase_contract extends CI_Controller {
 			$btn = '<button class="btn btn-default btn-xs btn-edit-contract" data_id="'.$idcontract.'"><span class="glyphicon glyphicon-pencil"></span> Edit</button>';
 			$btn .= '<button class="btn btn-danger btn-xs btn-delete-contract" data_id="'.$idcontract.'"><span class="glyphicon glyphicon-remove"></span> Hapus</button>';
 
-			$the_filter = array(
-				'menu' => 'KONTRAK PENGADAAN',
-				'type' => '',
-			);
-			$arr_validation = validation_status($the_filter);
-
-			if (in_array($contract_status, $arr_validation) ) {
-				$is_view_only = true;
-            }
-
+			// ketika hanya dapat fitur lihat data saja maka tombol edit dan hapus tidak ditampilkan
 			if (aznav('role_view_purchase_contract') && strlen($idrole) > 0) {
 				$is_view_only = true;
 			}
@@ -333,6 +324,16 @@ class Purchase_contract extends CI_Controller {
 			if ( ($this->session->userdata('iduser') != $iduser_created) && ($this->session->userdata('username') != 'superadmin' || strlen($idrole) > 1) ) {
 				$is_view_only = true;
 			}
+
+			$the_filter = array(
+				'menu' => 'KONTRAK PENGADAAN',
+				'type' => '',
+			);
+			$arr_validation = validation_status($the_filter);
+
+			if (in_array($contract_status, $arr_validation) ) {
+				$is_view_only = true;
+            }
 
 			if ($is_view_only) {
 				$btn = '<button class="btn btn-info btn-xs btn-view-only-contract" data_id="'.$idcontract.'"><span class="fa fa-external-link-alt"></span> Lihat</button>';
